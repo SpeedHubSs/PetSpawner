@@ -1,0 +1,41 @@
+Instance.new("TextLabel", screenGui)
+	errorLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+	errorLabel.Position = UDim2.new(0.5, 0, 0.45, 0)
+	errorLabel.Size = UDim2.new(0, 250, 0, 40)
+	errorLabel.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+	errorLabel.Text = text
+	errorLabel.Font = Enum.Font.FredokaOne
+	errorLabel.TextSize = 16
+	errorLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	errorLabel.ZIndex = 30
+	Instance.new("UICorner", errorLabel)
+
+	task.delay(2.5, function()
+		errorLabel:Destroy()
+	end)
+end
+
+-- Instant duplication (no loading)
+dupeButton.MouseButton1Click:Connect(function()
+	local equipped = getEquippedPetTool()
+	if not equipped then
+		showErrorMessage("No Equipped Pet Detected")
+		return
+	end
+
+	local clone = equipped:Clone()
+	clone.Name = equipped.Name
+	clone.Parent = player.Backpack
+	dupeButton.Text = "Pet Duplicated!"
+
+	task.wait(1.5)
+	dupeButton.Text = "Duplicate Pet"
+end)
+
+-- Keep pet name updated
+task.spawn(function()
+	while true do
+		updateGUI()
+		task.wait(1)
+	end
+end)
